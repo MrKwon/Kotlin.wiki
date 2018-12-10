@@ -36,7 +36,7 @@ fun printSum(a: Int, b: Int) {
 }
 ```
 
-함수 더 보기
+[함수 더 보기](https://github.com/MrKwon/Kotlin/wiki/Functions)
 
 ## 변수 정의
 ``val`` 키워드를 이용하여 읽기 전용(Read-only) 지역변수들을 정의할 수 있다.
