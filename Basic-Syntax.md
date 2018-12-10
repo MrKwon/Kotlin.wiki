@@ -7,6 +7,8 @@ import java.util.*
 ```
 디렉터리들과 패키지들을 일치시킬 필요는 없다. 소스 파일은 파일 시스템에 임의로 배치할 수 있다.
 
+[패키지 더 보기]()
+
 ## 함수 정의
 1. 두 개의 ``Int`` 매개변수(parameter)와 반환 자료형이 ``Int``인 경우
 ```
@@ -34,6 +36,8 @@ fun printSum(a: Int, b: Int) {
 }
 ```
 
+함수 더 보기
+
 ## 변수 정의
 ``val`` 키워드를 이용하여 읽기 전용(Read-only) 지역변수들을 정의할 수 있다.
 이 변수들은 딱 한번 배정(assign)할 수 있다.
@@ -59,6 +63,8 @@ fun incrementX() {
 }
 ```
 
+변수 더 보기
+
 ## 주석
 Java와 JavaScript와 같이 Kotlin은 한 줄(end-of-line) 주석과 블록(block) 주석을 제공한다.
 ```
@@ -70,6 +76,8 @@ Java와 JavaScript와 같이 Kotlin은 한 줄(end-of-line) 주석과 블록(blo
 
 ~~Java와 다르게, Kotlin 에서의 블록 주석은 내포(nested)될 수 있다.~~
 
+주석 더 보기
+
 ## 템플릿 문자열(String templates) 사용
 ```
 var a = 1
@@ -80,6 +88,8 @@ a = 2
 // 템플릿 안에서의 임의의 표현식(arbitrary expression)
 var s2 = "${s1.replace("is", "was")}, but now is $a" // ${s1.replace("is", "was")}
 ```
+
+템플릿 문자열 더 보기
 
 ## 조건문(Conditional Expression) 사용
 ```
@@ -95,6 +105,8 @@ if 를 사용하면서 표현식이 하나 있는 경우
 ```
 fun maxOf(a: Int, b: Int) = if (a > b) a else b
 ```
+
+조건문 더 보기
 
 ## nullabe 값과 null 체크하기
 ``null`` 값이 가능하다면 참조(reference)는 반드시 명시적으로 nullable을 표시해야 한다.
