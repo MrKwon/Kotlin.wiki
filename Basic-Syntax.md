@@ -7,7 +7,7 @@ import java.util.*
 ```
 디렉터리들과 패키지들을 일치시킬 필요는 없다. 소스 파일은 파일 시스템에 임의로 배치할 수 있다.
 
-[패키지 더 보기]()
+[패키지 더 보기](https://github.com/MrKwon/Kotlin/wiki/Packages)
 
 ## 함수 정의
 1. 두 개의 ``Int`` 매개변수(parameter)와 반환 자료형이 ``Int``인 경우
