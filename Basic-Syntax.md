@@ -102,7 +102,12 @@ fun maxOf(a: Int, b: Int) = if (a > b) a else b
 ``str``이 정수를 포함하지 않는다면 ``null``을 반환한다.
 ```
 fun parseInt(str: String): Int? {
-    // ...
+    // 아래의 printProduct를 동작시키기 위해 try - catch 문은 임의로 만들어봄
+    try { // Int로 형 변환 시도
+        return str.toInt()
+    } catch (e: NumberFormatException) { // NumberFormatException 이 발생하면 null 반환
+        return null
+    }
 }
 ```
 
@@ -112,6 +117,169 @@ fun printProduct(arg1: String, arg2: String) {
     val x = parseInt(arg1)
     val y = parseInt(arg2)
 
-    // x나 y가 null일 수도 있기 때문에 x * y 연산을 사용하여 에러를 넘겨준다
+    // x나 y가 null일 수도 있기 때문에 x * y 연산을 사용하는 것이 에러를 넘겨줄 수 있다.
     if ( x != null && y != null) {
-        //
+        // x 와 y 에 대하여 null 검사를 한 후 자동적으로 not-nullable로 캐스트(cast)된다.
+        println(x * y)
+    } else {
+        println("'$arg1' 도 '$arg2' 도 number 가 아니다.")
+    }
+}
+```
+
+혹은
+```
+fun printProduct(arg1: String, arg2: String) {
+    val x = parseInt(arg1)
+    val y = parseInt(arg2)
+
+    if (x == null) {
+        println("Wrong number format in arg1: '$arg1'")
+    }
+    if (y == null) {
+        println("Wrong number format in arg2: '$arg2'")
+
+    // x 와 y 에 대하여 null 검사(check)를 한 후 자동적으로 not-nullable로 캐스트(cast)된다.
+    print(x * y)
+}
+
+## 자료형 확인과 자동 캐스트(automatic casts)
+``is`` 연산자는 표현식이 한 자료형의 인스턴스인지 아닌지 검사(check)한다. 만약 변경할 수 없는 하나의 지역변수 혹은 프로퍼티가 특정한 자료형으로 확인(check)되었다면, 명시적으로 캐스트할 필요가 없다.
+```
+fun getStringLength(obj: Any): Int? {
+    if (obj is String) {
+        // `obj`는 자동으로 이 분기(branch)에서 `String`으로 캐스트 된다.
+        return obj.length
+    }
+
+    // `obj`는 형 검사 분기(type-checked branch) 밖에서도 여전히 `Any` 자료형이다.
+    return null
+}
+```
+
+혹은
+```
+fun getStringLength(obj: Any): Int? {
+    if (obj !is String) return null
+
+    // `obj`는 이 분기(branch)에서 자동으로 `String`으로 캐스트 된다.
+    return obj.length
+}
+
+혹은
+```
+fun getStringLength(obj: Any): Int? {
+    // `&&`의 오른쪽에서 `obj`는 자동으로 `String`으로 캐스트 된다.
+    if (obj is String && obj.length > 0) {
+        return obj.length
+    }
+
+    return null
+}
+
+## 반복문 for
+```
+val items = listOf("apple", "banana", "kiwifruit")
+for (item in items) {
+    println(item)
+}
+```
+
+혹은
+```
+val items = listOf("apple", "banana", "kiwifruit")
+for (index in items.indices) {
+    println("item at $index is ${items[index]}"
+}
+```
+
+## 반복문 while
+```
+val items = listOf("apple", "banana", "kiwifruit")
+var index = 0
+while (index < items.size) {
+    println("item at $index is ${items[index]}")
+    index++
+}
+```
+
+## when 표현식
+```
+fun describe(obj: Any): String =
+    when (obj) {
+        1          -> "One"
+        "Hello"    -> "Greeting"
+        is Long    -> "Long"
+        !is String -> "Not a string"
+        else       -> "Unknown"
+    }
+}
+```
+
+## 범위(Ranges) 사용
+``in`` 연산자를 사용하여 범위 안에 숫자(number)가 있는지 없는지 확인한다.
+```
+val x = 10
+val y = 9
+if (x in 1..y+1) {
+    println("fits in range")
+}
+```
+
+범위 밖에 숫자(number)가 있는지 없는지 확인한다.
+```
+val list = listOf("a", "b", "c")
+
+if (-1 !in 0..list.lastIndex) {
+    println("-1 는 범위 밖에 있음")
+if (list.size !in list.indices) {
+    println("리스트 사이즈 역시, 유효한 리스트 인덱스 밖에 있음")
+}
+```
+
+범위 전체를 반복
+```
+for (x in 1..5) {
+    print(x) // 12345
+}
+```
+
+혹은 수열을 반복(간격을 지정하여 반복)
+```
+for (x in 1..10 step 2) {
+    print(x) // 13579
+}
+```
+
+## 컬렉션(Collections)
+한 컬렉션을 반복하기
+```
+val items = listOf("apple", "banana", "kiwifruit")
+for (item in items) {
+    println(item) // apple\nbanana\nkiwifruit
+}
+```
+
+``in``연산자를 사용하여 컬렉션이 한 객체를 포함하고 있는지 아닌지 확인
+```
+val items = listOf("apple", "banana", "kiwifruit")
+when {
+    "orange" in items -> println("juicy")
+    "apple" in items -> println("apple is fine too")
+}
+```
+
+컬렉션을 거르(filter)고 맵(map)하기 위해 람다표현식을 사용
+```
+val fruits = listOf("banana", "avocado", "apple", "kiwifruit")
+fruits
+  .filter { it.startsWith("a") }
+  .sortedBy { it }
+  .map { it.toUpperCase() }
+  .forEach { println(it) }
+```
+
+## 기초적인 클래스와 인스턴스 생성
+```
+val rectangle = Rectangle(5.0, 2.0) // `new` 키워드가 필요없음
+val triangle = Triangle(3.0, 4.0, 5.0)
