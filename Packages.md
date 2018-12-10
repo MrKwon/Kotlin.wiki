@@ -58,4 +58,4 @@ import bar.Bar as bBar // bBar은 'bar.Bar'이다. 이름 충돌 때문에 재�
 Java와 다르게 Kotlin은 ["import static"](https://docs.oracle.com/javase/8/docs/technotes/guides/language/static-import.html) 구문을 따로 가지고 있지 않다. 모든 import 선언은 일반적인 ``import`` 키워드를 사용한다.
 
 ## Top-level 선언의 범위(Visibilty)
-만약 top-level의 선언이 ``private``로 표기되어 있다면 선언된 파일에 대해서만 ``private``이다. ([Visibility Modifiers]() 보기)
+만약 top-level의 선언이 ``private``로 표기되어 있다면 선언된 파일에 대해서만 ``private``이다. ([Visibility Modifiers](https://kotlinlang.org/docs/reference/visibility-modifiers.html) 보기)
