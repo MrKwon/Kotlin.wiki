@@ -191,8 +191,62 @@ infix fun Int.shl(x: Int): Int { ... }
 > * `a && b xor c` 와 `a && (b xor c)`
 > * `a xor b in c` 와 `(a xor b) in c`
 > 
-> 연산자 우선순위 위계에 대한 모든 것은 [문법 레퍼런스]()를 보면 된다.
-{:.note}
+> 완전한 연산자 우선순위 계층 구조는(operators precedence hierarchy)는 [문법 레퍼런스]()에 있다.
+
+중위 함수들은 receiver와 매개변수를 둘 다 명시해야 한다. 중위 표현식을 이용하여 현재의 receiver에서 메소드를 호출할 때, 다른 일반적인 메소드 호출과 다르게 ``this``를 명시적으로 사용해야 한다. (생략할 수 없다.) 이는 모호하지 않은 파싱(parsing)을 보장하기 위해 필요하다.
+```
+class MyStringCollection {
+    infix fun add(s: String) { ... }
+
+    fun build() {
+        this add "abc" // Correct
+        add("abc") // Correct
+        add "abc" // Incorrect: receiver가 지정되어야 한다.
+    }
+}
+
+## 함수 범위/영역 (Function Scope)
+Kotlin에서 함수들은 파일의 최상위 레벨(top level)에서 선언될 수 있다. 즉 Java, C#이나 Scala와 같은 언어처럼 함수를 담기 위한 클래스를 생성할 필요가 없다. 최상위 레벨 함수 외에도, Kotlin에서 지역 함수, 멤버 함수, 확장 함수도 선언할 수 있다.
+
+### 지역 함수(Local Functions)
+Kotlin은 다른 함수 내부에 있는 함수인 지역 함수를 지원한다.
+```
+fun dfs(graph: Graph) {
+    fun dfs(current: Vertex, visited: Set<Vertex>) {
+        if(!visited.add(current)) return
+        for (v in current.neighbors)
+            dfs(v, visited)
+    }
+
+    dfs(graph.vertices[0], HashSet())
+}
+```
+
+지역 함수는 그 함수를 감싸고 있는 외부 함수의 지역 변수에 접근할 수 있다. 위의 경우에서 *visited*는 지역변수가 될 수 있다.
+```
+fun dfs(graph: Graph) {
+    val visited = HashSet<Vertex>()
+    fun dfs(current: Vertex) {
+        if (!visited.add(current)) return
+        for (v in current.neighbors)
+            dfs(v)
+    }
+
+    dfs(graph.vertices[0])
+}
+
+### 멤버 함수(Member Functions)
+멤버 함수는 클래스나 객체 안에 정의된 함수이다.
+```
+class Sample() {
+    fun foo() { print("Foo") }
+}
+```
+
+멤버 함수는 점 표기법(dot notation)으로 호출할 수 있다.
+```
+Sample().foo() // Sample 클래스의 인스턴스를 생성하고 함수 foo를 호출
+```
 
 
 
