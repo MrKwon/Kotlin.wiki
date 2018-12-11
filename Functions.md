@@ -248,5 +248,29 @@ class Sample() {
 Sample().foo() // Sample 클래스의 인스턴스를 생성하고 함수 foo를 호출
 ```
 
+클래스(class)와 멤버 오버라이딩(overriding member)에 대한 정보는 [클래스]()와 [상속]()을 보세요.
 
+## 제네릭 함수(Generic Functions)
+함수는 함수 이름 앞에 ``<>``을 이용하여 표기한 제네릭 매개변수를 가질 수 있다.
+```
+fun <T> singletonList(item: T): List<T> { ... }
+```
 
+## 인라인 함수(Inline Functions)
+인라인 함수의 설명은 [여기]()에 있다.
+
+## 확장 함수(Extension Functions)
+확장 함수의 설명은 [여기]()에 있다.
+
+## 고차 함수와 람다(Higher-Order Functions and Lambdas)
+고차 함수와 람다는 [여기]()에 있다.
+
+## 꼬리 재귀 함수(Tail Recursive Functions)
+Kotlin 은 함수형 프로그래밍의 스타일로 알려진 [꼬리 재귀(tail recursion)](https://en.wikipedia.org/wiki/Tail_call)을 지원한다. 이것은 일반적으로 반복문을 이용한 몇몇 알고리즘을 스택 오버플로우의 위험없이 재귀 함수를 쓸 수 있도록 한다. ``tailrec`` 한정자가 있고 요구되는 형식을 갖춘 함수의 경우 컴파일러가 루프로 만든 버전보다 빠르고 효율적이도록 재귀에 최적화 해준다.
+```
+val eps = 1E-10 
+
+tailrec fun findFixPoint(x: Double = 1.0): Double
+        = if (Math.abs(x - Math.cos(x)) < eps) x else findFixPoint(Math.cos(x))
+```
+이 코드는 수학적 상수(mathematical constant)인 코사인의 부동점(fixpoint)를 계산한다. 이는 단순히 ``Math.cos``를 1.0에서 시작하여 결과가 더 이상 변하지 않을 때까지 반복적으로 호출한다.
