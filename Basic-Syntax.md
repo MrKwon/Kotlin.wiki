@@ -155,6 +155,7 @@ fun printProduct(arg1: String, arg2: String) {
     // x 와 y 에 대하여 null 검사(check)를 한 후 자동적으로 not-nullable로 캐스트(cast)된다.
     print(x * y)
 }
+```
 
 ## 자료형 확인과 자동 캐스트(automatic casts)
 ``is`` 연산자는 표현식이 한 자료형의 인스턴스인지 아닌지 검사(check)한다. 만약 변경할 수 없는 하나의 지역변수 혹은 프로퍼티가 특정한 자료형으로 확인(check)되었다면, 명시적으로 캐스트할 필요가 없다.
@@ -178,6 +179,7 @@ fun getStringLength(obj: Any): Int? {
     // `obj`는 이 분기(branch)에서 자동으로 `String`으로 캐스트 된다.
     return obj.length
 }
+```
 
 혹은
 ```
@@ -189,6 +191,7 @@ fun getStringLength(obj: Any): Int? {
 
     return null
 }
+```
 
 ## 반복문 for
 ```
