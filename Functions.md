@@ -273,4 +273,19 @@ val eps = 1E-10
 tailrec fun findFixPoint(x: Double = 1.0): Double
         = if (Math.abs(x - Math.cos(x)) < eps) x else findFixPoint(Math.cos(x))
 ```
-이 코드는 수학적 상수(mathematical constant)인 코사인의 부동점(fixpoint)를 계산한다. 이는 단순히 ``Math.cos``를 1.0에서 시작하여 결과가 더 이상 변하지 않을 때까지 반복적으로 호출한다.
+이 코드는 수학적 상수(mathematical constant)인 코사인의 부동점(fixpoint)를 계산한다. 이는 단순히 ``Math.cos``를 1.0에서 시작하여 결과가 더 이상 변하지 않고 ``eps``정확도로 결과가 0.7390851332151611가 나올 때까지 반복적으로 호출한다. 결과 코드는 아래의 전통적인 스타일의 코드와 동등하다.
+```
+val eps = 1E-10 // "good enough", could be 10^-15
+
+private fun findFixPoint(): Double {
+    var x = 1.0
+    while (true) {
+        val y = Math.cos(x)
+        if (Math.abs(x - y) < eps) return x
+        x = Math.cos(x)
+    }
+}
+```
+
+``tailrec`` 한정자를 가지기 위해서는 함수가 수행한 마지막 연산이 반드시 자기 자신을 호출해야 한다. 재귀 호출 이후에 코드가 더 많을 때와 try/catch/finally 블록이 있을 때 꼬리 재귀를 사용할 수 없다.
+현재 꼬리 재귀는 JVM 백엔드에서만 지원된다.
