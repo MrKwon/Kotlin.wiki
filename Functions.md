@@ -31,4 +31,168 @@ fun read(b: Array<Byte>, off: Int = 0, len: Int = b.size) {...}
 
 디폴트 값들은 ``=``를 이용하여 자료형과 값 뒤에 정의한다.
 
-오버라이딩(overriding methods) 메소드는 항상 기본 메소드와 동일한 기본 매개변수 값을 사용한다.
+오버라이딩(overriding methods) 메소드는 항상 기본 메소드와 동일한 기본 매개변수 값을 사용한다. 하나의 디폴트 매개변수 값들을 가진 메소드를 오버라이딩 하는 경우 디폴트 매개변수 값들은 signature에서 생략해야 한다.
+```
+open class A {
+    open fun foo(i: Int = 10) {...}
+}
+
+class B : A() {
+    override fun foo(i: Int) {...} // 디폴트 값이 허용되지 않음
+}
+```
+
+디폴트 매개변수가 디폴트 값이 없는 매개변수에 앞서있으면, 디폴트 값은 [이름 매개변수(named parameter)]()와 함께 쓰여야 한다.
+
+```
+fun foo(bar: Int = 0, baz: Int) {...}
+
+foo(baz = 1) // 디폴드 값 bar = 0 이 사용됨
+```
+
+마지막 전달인자(argument) 람다가 괄호 밖의 함수 호출에 전달되면, 디폴트 매개변수(paramter)에 값을 전달하지 않아도 된다.
+
+```
+fun foo(bar: Int = 0, baz: Int = 1, qux: () -> Unit) {...}
+
+foo(1) { println("hello") } // 디폴트 값 baz = 1 사용
+foo { println("hello") } // 디폴트 값 bar = 0 과 baz = 1 사용
+```
+
+## 이름 매개변수(Named Argument)
+함수 매개변수는 함수 호출시에 이름이 붙여질 수 있다. 이것은 함수가 여러 개의 매개변수를 가지고 있거나 디폴트 매개변수를 가지고 있을 때 편리한 방법이다.
+
+아래에 함수가 주어져 있다.
+```
+fun reformat(str: String,
+             normalizeCase: Boolean = true,
+             upperCaseFirstLetter: Boolean = true,
+             divideByCamelHumps: Boolean = false,
+             wordSeparator: Char = ' ') {
+    ...
+}
+```
+
+이 함수는 디폴트 매개변수를 이용해 다음과 같이 호출할 수 있다.
+```
+reformat(str)
+```
+
+그러나, 디폴트 값을 사용하지 않고 함수를 호출하는 경우에는 호출은 다음과 같다.
+```
+reformat(str, true, true, false, '_') // 위치 매개변수(Positional Paramter)
+```
+
+이름 매개변수가 있으면 코드의 가독성을 더욱 높일 수 있다.
+```
+reformat(str: String,
+         normalizeCase = true,
+         upperCaseFirstLetter = true,
+         divideByCamelHumps = false,
+         wordSeparator = '_'
+)
+```
+만약 모든 전달인자(argument)가 필요하지 않다면
+```
+reformat(str, wordSeparator = '_')
+```
+
+함수가 위치 전달인자(positional argument)와 이름 전달인자(named argument)로 호출될 때, 모든 위치 전달인자는 첫번째 이름 전달인자가 나오기 전에 위치해야 한다. 예를 들어, ``f(1, y = 2)``로 호출하는 것은 허용되지만, ``f(x = 1, 2)``는 허용되지 않는다.
+
+[가변인자(Variable number of arguments, vararg)]() 는 **spread** 연산자를 이용하여 이름 전달 방식으로 전달할 수 있다.
+```
+fun foo(vararg strings: String) {...}
+
+foo(strings = *arrayOf("a", "b", "c"))
+```
+Java bytecode는 함수 매개변수의 이름을 항상 저장하지 않기 때문에 Java의 함수 호출에서는 이름 전달인자 구문을 사용할 수 없다.
+
+## Unit 반환 함수
+함수가 쓸모 있는 값을 하나도 반환하지 않는다면, 그 함수의 반환형은 ``Unit``이다. ``Unit``은 딱 하나의 값 - ``Unit``만 있다. 이 값은 꼭 명시적일 필요는 없다.
+```
+fun printHello(name: String?): Unit {
+    if (name != null)
+         println("Hello ${name}")
+    else
+         println("Hi there!")
+    // `return Unit` 이나 `return` 은 선택적이다.
+}
+```
+
+``Unit`` 반환형 선언 또한 선택적이다. 위의 코드는 아래의 코드와 동등(Equivalent)하다.
+```
+fun printHello(name: String?) { ... }
+```
+
+## 표현식이 하나인 함수(Single-Expression functions)
+함수가 하나의 표현식을 반환하는 경우, 중괄호({})는 생략될 수 있고 함수 몸체(body)는 **=** 심볼 뒤에 명시된다.
+```
+fun double(x: Int): Int = x * 2
+```
+
+컴파일러가 반환형을 유추할 수 있는 경우에 명시적으로 반환형을 선언하는 것은 선택적이다.
+```
+fun double(x: Int) = x * 2
+```
+
+## 명시적 반환형(Explicit return types)
+``Unit``을 반환하지 않는 경우에는 블록 몸체(block body)가 있는 함수는 항상 반환형이 명시적으로 지정해야 한다. ([``Unit``을 반환하는 경우는 선택적](https://github.com/MrKwon/Kotlin/wiki/Functions/_edit#unit-%EB%B0%98%ED%99%98-%ED%95%A8%EC%88%98)) Kotlin은 블록 몸체들을 가진 함수들에 대하여 반환형 추론을 하지 않는다. 왜냐하면 이러한 함수들은 몸체에서 복잡한 제어 흐름(control flow)을 가질 것이고 반환형에 대한 가독성이 떨어진다. (때때로 컴파일러에게 까지도 가독성이 떨어진다.)
+
+## 가변인자(Variable number of arguments (Varargs))
+일반적으로 마지막에 위치하는 함수의 가변 매개변수는 ``vararg`` 한정자로 표시한다.
+```
+fun <T> asList(varag ts: T): List<T> {
+    val result = ArrayList<T>()
+    for (t in ts) // ts 는 배열
+        result.add(t)
+    return result
+}
+```
+이렇게 하면 여러개의 전달인자를 함수로 전달하는 것이 가능하다.
+```
+val list = asList(1, 2, 3)
+```
+
+함수 안에서 ``T``형의 ``varag``매개변수는 ``T``의 배열로 불 수 있다. i.e. 위의 예시에 있는 ``ts`` 변수는 ``Array<out T>``형을 가지고 있다.<br>
+<br>
+하나의 매개변수에만 ``vararg``를 사용할 수 있다. ``vararg``매개변수가 매개변수들 중에서(in the list) 마지막에 있지 않다면, 뒤따라 나오는 매개변수의 값들은 이름 매개변수 구문을 통해 전달할 수 있다. 혹은 매개변수가 함수형이라면 괄호 안에서 람다를 전달한다.
+``vararg``함수를 호출할 때 전달인자를 하나씩 전달할 수 있다. e.g. ``asList(1, 2, 3)`` 혹은 이미 배열이 하나 있는 경우에 그것들을 함수에 전달하는 경우는 **spread** 연산자를 사용한다. (배열 앞에 ``*``를 붙임)
+```
+val a = arrayOf(1, 2, 3)
+val lsit = asList(-1, 0, *a, 4)
+```
+
+## 중위 표기법 (Infix notation)
+infix 키워드가 있는 함수는 호출시에 ``.`` 을 생략하고 괄호를 생략하여 중위 표기법으로 호출할 수 있다. Infix 함수는 다음 조건을 만족해야 한다.
+
+* 멤버 함수이거나 [확장 함수]()여야 한다.
+* 하나의 매개변수만 가져야 한다.
+* 매개변수는 [가변 인자]()와 [디폴트 값]()을 가질 수 없다.
+
+```
+infix fun Int.shl(x: Int): Int { ... }
+
+// 중위 표기법을 이용하여 함수를 호출
+1 shl 2
+
+// 위와 동일
+1.shl(2)
+```
+</div>
+
+> 중위 함수 호출은 산술 연산자(arithmetic operator), 형 캐스트(type cast), `rangeTo` 연산자보다 낮은 우선순위를 가지고 있다.
+> 아래의 표현식들은 서로 동등하다.
+> * `1 shl 2 + 3` 과 `1 shl (2 + 3)`
+> * `0 until n * 2` 와 `0 until (n * 2)`
+> * `xs union ys as Set<*>` 과 `xs union (ys as Set<*>)`
+>
+> 반면, 중위 함수 호출의 우선순위는 논리 연산자(boolean operator) `&&` 와 ``||``, `is` 와 ``in`` 그리고 몇몇 연산자들 보다 높다.
+> 이 표현식들 또한 서로 동등하다.
+> * `a && b xor c` 와 `a && (b xor c)`
+> * `a xor b in c` 와 `(a xor b) in c`
+> 
+> 연산자 우선순위 위계에 대한 모든 것은 [문법 레퍼런스]()를 보면 된다.
+{:.note}
+
+
+
