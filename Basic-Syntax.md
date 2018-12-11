@@ -64,7 +64,7 @@ fun incrementX() {
 }
 ```
 
-[프로퍼티와 필드]() 함께 보기
+[프로퍼티와 필드](https://github.com/MrKwon/Kotlin/wiki/Properties-and-Fields) 함께 보기
 
 ## 주석
 Java와 JavaScript와 같이 Kotlin은 한 줄(end-of-line) 주석과 블록(block) 주석을 제공한다.
