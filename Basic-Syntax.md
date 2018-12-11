@@ -46,6 +46,7 @@ val a: Int = 1 // 즉시 배정(immediate assignment)
 val b = 2 // `Int`형으로 유추(inferred)됨
 val c: Int // 초기화를 하지 않고 선언할 경우 자료형이 필요함
 c = 3 // 배정을 미룸(deferred assignment)
+```
 
 ``var`` 키워드를 이용하면 변수들을 재배정할 수 있다.
 ```
@@ -63,7 +64,7 @@ fun incrementX() {
 }
 ```
 
-변수 더 보기
+[프로퍼티와 필드]() 함께 보기
 
 ## 주석
 Java와 JavaScript와 같이 Kotlin은 한 줄(end-of-line) 주석과 블록(block) 주석을 제공한다.
