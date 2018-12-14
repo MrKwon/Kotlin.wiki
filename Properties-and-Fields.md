@@ -19,6 +19,7 @@ fun copyAddress(address: Address): Address {
     // ...
     return result
 }
+```
 
 ## 게터와 세터(Getters and Setter)
 프로퍼티를 선언하는 전체 구문은
@@ -56,6 +57,7 @@ var stringRepresentation: String
         setDataFromString(value) // 문자열을 파스(parse)하고 값을 다른 프로퍼티들에 할당한다.
     }
 }
+```
 
 관습적으로 세터의 매개변수명은 ``value``이다 하지만 선호에 따라서 다른 이름을 사용해도 된다.
 
@@ -74,3 +76,4 @@ var setterWithAnnotation: Any? = null
 ```
 
 ## Backing Fields
+Kotlin 클래스에서 직접적으로 필드를 선언할 수 없다. 
