@@ -77,7 +77,7 @@ Java와 JavaScript와 같이 Kotlin은 한 줄(end-of-line) 주석과 블록(blo
 
 ~~Java와 다르게, Kotlin 에서의 블록 주석은 내포(nested)될 수 있다.~~
 
-주석 더 보기
+주석에 대한 정보 (Kotlin 코드 문서)[]에서 더 보기
 
 ## 템플릿 문자열(String templates) 사용
 ```
@@ -90,7 +90,7 @@ a = 2
 var s2 = "${s1.replace("is", "was")}, but now is $a" // ${s1.replace("is", "was")}
 ```
 
-템플릿 문자열 더 보기
+[템플릿 문자열]() 더 보기
 
 ## 조건문(Conditional Expression) 사용
 ```
