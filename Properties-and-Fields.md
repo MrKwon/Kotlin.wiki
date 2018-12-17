@@ -156,4 +156,4 @@ if (foo::bar.isInitialized) {
 ### Delegated Properties(대표 프로퍼티)
 대부분의 프로퍼티들은 backing field에서 단순히 읽고 쓴다. 반면 사용자 지정 게터와 세터가 있으면 프로퍼티는의 모든 동작(behaviour)들을 구현할 수 있다. 사이의 어딘가에 프로퍼티가 어떻게 작동하는지에 대한 특정한 공통적인 패턴이 있다. 몇몇 예시가 있는데 lazy values, reading from a map by a given key, accessing a database, notifying listener on access 등이 있다.
 
-이러한 동작들은 *[대표 프로퍼티]()*를 이용하여 라이브러리로 구현되어 있다.
+이러한 동작들은 [*대표 프로퍼티*]()를 이용하여 라이브러리로 구현되어 있다.
