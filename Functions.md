@@ -204,6 +204,7 @@ class MyStringCollection {
         add "abc" // Incorrect: receiver가 지정되어야 한다.
     }
 }
+```
 
 ## 함수 범위/영역 (Function Scope)
 Kotlin에서 함수들은 파일의 최상위 레벨(top level)에서 선언될 수 있다. 즉 Java, C#이나 Scala와 같은 언어처럼 함수를 담기 위한 클래스를 생성할 필요가 없다. 최상위 레벨 함수 외에도, Kotlin에서 지역 함수, 멤버 함수, 확장 함수도 선언할 수 있다.
