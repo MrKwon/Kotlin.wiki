@@ -115,12 +115,7 @@ fun maxOf(a: Int, b: Int) = if (a > b) a else b
 ``str``이 정수를 포함하지 않는다면 ``null``을 반환한다.
 ```
 fun parseInt(str: String): Int? {
-    // 아래의 printProduct를 동작시키기 위해 try - catch 문은 임의로 만들어봄
-    try { // Int로 형 변환 시도
-        return str.toInt()
-    } catch (e: NumberFormatException) { // NumberFormatException 이 발생하면 null 반환
-        return null
-    }
+    return str.toIntOrNull()
 }
 ```
 
