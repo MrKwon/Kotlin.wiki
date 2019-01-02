@@ -235,7 +235,7 @@ fun dfs(graph: Graph) {
 
     dfs(graph.vertices[0])
 }
-
+```
 ### 멤버 함수(Member Functions)
 멤버 함수는 클래스나 객체 안에 정의된 함수이다.
 ```
